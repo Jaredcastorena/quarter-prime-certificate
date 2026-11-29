@@ -8,7 +8,7 @@ Technical research report • Version 0.1.0 • November 28, 2026
 
 This report documents a reproducible computer-assisted certificate for identifying the next prime from a known complete prime prefix and a sufficiently accurate signed Dirichlet-beta residual. The exponent is s = ceil(p/4), where p is the final prime of the prefix. The certificate combines three exact small cases, an exhaustive finite verification for 13 ≤ p < 396,737, and uniform interval inequalities above that range. The supplied Bend2 implementation checks 33,603 finite predecessors against 346,015 same-sign rivals, visiting 28,206 branch nodes. A separate analytic computation checks 29,440 interval comparisons across the 16 invertible residue classes modulo 60. Its smallest certified near separation is 16,372,449,184,192,077 units at scale 10²⁰, and its least band endpoint is 13,785,786,751,863,710,918 units. Python arbitrary-precision reference computations reproduce the seed and finite results; a JavaScript BigInt reference reproduces the analytic statistics exactly. Deliberately invalid controls are rejected.
 
-The contribution described here is a separation certificate and its reproducible implementation, rather than a direct numerical evaluation of the quarter-exponent residual. The mathematical interpretation depends on the Euler-product identity, elementary logarithmic and integral inequalities, and an explicit prime-gap result of Dusart. Those analytic premises and the general arithmetic invariants are not formalized in the included Bend laws. The report derives the reduction, explains the arithmetic and algorithms, records the observed outputs, identifies the precise trust boundary, and supplies a self-contained repository. It makes no optimality claim for the coefficient 1/4 and no speed claim against sieving.
+The contribution described here is a separation certificate and its reproducible implementation, rather than a direct numerical evaluation of the quarter-exponent residual. Theorem 11.1 states the main separation result with explicit computational hypotheses; Corollary 11.2 gives the resulting residual-decoding implication. The mathematical interpretation depends on the Euler-product identity, elementary logarithmic and integral inequalities, and an explicit prime-gap result of Dusart. Those analytic premises and the general arithmetic invariants are not formalized in the included Bend laws. The report derives the reduction, explains the arithmetic and algorithms, records the observed outputs, identifies the precise trust boundary, and supplies a self-contained repository. It makes no optimality claim for the coefficient 1/4 and no speed claim against sieving.
 
 **Keywords:** prime recurrence; Dirichlet beta function; signed Euler residual; interval arithmetic; computer-assisted proof; Bend2; reproducibility.
 
@@ -395,21 +395,70 @@ These obligations are documented and supported by reference agreement. They are 
 
 ## 11. Assembling the certificate
 
-### 11.1 Computer-assisted implication
+### 11.1 Candidate sets and computational hypotheses
 
-Assume the complete prime prefix through p ≥ 5, the Euler-product expansion (3), the real inequalities in Sections 3 and 7, and Dusart's prime-gap theorem where invoked. Assume also that the executed interval arithmetic and enumeration implement the stated enclosure operations. The successful checks then establish the following implication: at s = ceil(p/4), the signed residual has the successor's character sign, and the actual successor is separated from every rival in the specified candidate range under the prescribed interval decoder.
+The following statement collects the paper's main mathematical claim. It is a computer-assisted theorem conditional on the explicitly stated computational hypotheses, not a claim of an end-to-end kernel proof.
 
-For p = 5,7,11 the seed enclosures give the conclusion directly. For every remaining prime predecessor below P₀, the complete sieve and finite enumeration certify it. The two composite junction integers leave no uncovered prime. Above the cutoff, the universal coefficient and tail bounds contain every allowable candidate amplitude, their lower endpoints are positive, and the near and far checks separate all same-sign candidate pairs.
+For a prime p ≥ 5, put s = ceil(p/4), let q be the least prime greater than p, and let R = R_p(s) be the residual in (2), formed from the complete prime prefix. Set P₀ = 396,737. Define the candidate endpoint U(p) to be p + G(p) for p < P₀, using the gap tiers in Section 5.1 (including G(p) = 8 for the seeds), and floor((4097/4096)p + 2) for p ≥ P₀. Define the wheel W(p) to be P(p) for p = 5,7,11; 420 for 13 ≤ p < P₀; and 60 for p ≥ P₀. The finite candidate set is
 
-An induction beginning with 2,3,5 can therefore use this separation property at each stage, provided it evaluates the residual to a sufficiently narrow outward enclosure and uses the corresponding candidate sets. The supplied programs establish the separation side of that construction. They do not include the full evaluator and decoder needed to execute that induction at arbitrary scale.
+:::math
+K<sub>p</sub> = {j ∈ ℤ : p &lt; j ≤ U(p), gcd(j,W(p)) = 1}.    (19)
+:::
 
-### 11.2 Why the quarter coefficient is not claimed optimal
+For each j in K_p, let C_(p,j) be the normalized optional-head enclosure prescribed in Sections 4, 5, and 9 for the applicable range, intersected with [0,∞). In the seed range this is the wheel-filtered optional head through offset 10,000 with its symmetric tail. In the finite range it is the union of all optional-head branches through offset 120 with its symmetric tail; branch-and-bound may certify exclusion without materializing that whole union. In the analytic range it is the merged class-(j mod 60) union of Section 9. In every case C_(p,j) is a finite union of closed bounded intervals. Define its residual-magnitude set by
+
+:::math
+M<sub>p,j</sub> = j<super>-s</super>C<sub>(p,j)</sub>.    (20)
+:::
+
+The tighter actual-successor intervals computed from the finite sieve are auxiliary certificates for the proof; they are not substituted for these optional candidate sets in the decoder.
+
+**Computational hypothesis H1 (sound execution).** On the executed domains, the integer and multiword operations have their stated exact semantics, every interval operation rounds outward, and the sieve, candidate enumeration, branch traversal, class lookup, merging, and interval sweep are complete and preserve the enclosures described in Sections 4-10. In particular, no overflow, exhausted-fuel fallback, or missing table entry invalidates a successful check.
+
+**Computational hypothesis H2 (accepted certificate).** The unmodified seed, finite, and analytic certificate runs accept with the coverage and strict inequalities reported in Sections 4.2, 5, and 9.5 and recorded in Appendix E. This includes the finite successor bounds, positive actual lower endpoints, every same-sign rival exclusion, the exponential prerequisites, positive analytic bands, and the near- and far-gap checks. The saved runs and independent reference agreement are evidence for H1-H2; eight closed Bend laws do not establish H1 universally.
+
+### 11.2 Theorem 11.1 - Quarter-exponent successor separation
+
+**Theorem 11.1.** Assume H1-H2, the Euler-product identity (3), the logarithmic and tail inequalities proved in Sections 3 and 7-8, and Dusart's Proposition 6.8 in the range p > 396,738. Then, for every prime p ≥ 5 with its complete prime prefix, the following conclusions hold at s = ceil(p/4):
+
+**(i) Coverage and sign.** The successor q belongs to K_p, the normalized amplitude A_q is strictly positive, and sign(R) = χ₄(q).
+
+**(ii) Containment and exclusion.** The true magnitude belongs to M_(p,q), and it has positive distance from every other candidate set of the same character sign:
+
+:::math
+|R| ∈ M<sub>p,q</sub>,    dist(|R|, M<sub>p,j</sub>) &gt; 0<br/>
+for every j ∈ K<sub>p</sub> with j ≠ q and χ₄(j) = χ₄(q).    (21)
+:::
+
+Here dist(x,S) is inf{|x-y| : y ∈ S}, with distance to the empty set defined as +∞. Thus q is the unique candidate of the observed character sign whose prescribed magnitude set contains |R|. The statement does not assert disjointness of every pair of finite-range candidate sets; it asserts separation of the true residual from each rival.
+
+**Proof.** First, the seed and finite successor-bound checks place q at or below U(p) for p < P₀. For larger prime p, the two identities in (11) exclude p = 396,737 and p = 396,738, so p > 396,738. Dusart's proposition and the exponential prerequisite in Section 7.1 then give q ≤ U(p). Every prime divisor of W(p) belongs to the known prefix and is less than q. Therefore gcd(q,W(p)) = 1, proving q ∈ K_p in every range.
+
+Second, identity (3) gives the normalized expansion (5). Every actual p-rough head position survives the applicable wheel. Its presence or absence is among the optional choices defining C_(p,q), while the midpoint bound (7) encloses the omitted tail. In the analytic range, (14)-(16) enclose the coefficients and tail uniformly for every candidate in (19); interval merging preserves that containment. Once positivity is established below, intersecting the candidate enclosure with [0,∞) does not remove A_q. Consequently A_q ∈ C_(p,q) and |R| ∈ M_(p,q).
+
+Third, for p = 5,7,11, the actual intervals in Section 4.2 have strictly positive lower endpoints. The seed checker exhausts the eight-integer candidate window and certifies a strictly positive gap from every admissible same-sign rival. No smaller same-sign wheel survivor occurs before q in these three cases; the seed checker would reject such an occurrence rather than silently skip it. Directed rescaling by (q/j)^s converts these checks into strict residual-magnitude separation.
+
+Fourth, for 13 ≤ p < P₀, the complete sieve supplies q and its actual head. The checked inequality q² > q + 120 ensures that this short rough head consists exactly of the sieve primes used in Section 5.2. H1-H2 give a positive actual interval and exhaustive rival coverage. A rival is excluded either by the conservative upper gate or by successful traversal of both alternatives at every required branch. For j < q the actual interval is scaled by (j/q)^s; for j > q the rival interval is scaled by (q/j)^s. These are positive common rescalings, so each certified strict gap implies (21).
+
+Fifth, in the analytic range, the positive least band endpoint reported in Section 9.5 proves A_q > 0. Two same-sign candidates have a nonzero gap divisible by four. Order them as a < b. If b-a ≤ 60, the class comparison in Section 9.3 proves C_(p,a) disjoint from (a/b)^s C_(p,b), with a strict positive gap. If b-a > 60, the common far-gap inequality (18) gives the same conclusion. Multiplication by a^(-s) preserves strict separation, yielding disjoint residual-magnitude sets and hence (21). The coefficient bounds are uniform in p, so these finitely many interval checks cover all prime predecessors in this range, not just sampled predecessors.
+
+Finally, the seeds, finite range, and analytic range exhaust all primes p ≥ 5. Since A_q = χ₄(q)q^s R > 0 and q^s > 0, sign(R) = χ₄(q). The containment and strict exclusions above prove uniqueness. This completes the proof under the stated hypotheses.
+
+### 11.3 Corollary 11.2 - Decoding from a sufficiently accurate enclosure
+
+**Corollary 11.2.** Under the hypotheses of Theorem 11.1, for each fixed prime p ≥ 5 there exists a number δ_p > 0 such that any closed interval I containing R_p(s) with width less than δ_p resolves its sign and intersects, in magnitude, exactly one candidate set of that sign: M_(p,q).
+
+**Proof.** Let m = |R| > 0. There are finitely many same-sign rivals. By (21), each nonempty rival set has positive distance from m. Let d be the minimum of those distances, with d = +∞ if there are no nonempty rival sets, and choose δ_p = min(m,d)/2. Every point of an interval containing R and of width less than δ_p lies within δ_p of R, so I avoids zero. Its magnitude interval contains m, meets M_(p,q), and cannot meet any same-sign rival set. Thus the unique surviving candidate is q.
+
+For each fixed p, absolute convergence and a computable tail bound permit arbitrarily narrow residual enclosures in principle. Starting from the known prefix 2,3,5, the corollary therefore supplies a correctness argument for repeated successor recovery if such an evaluator and the prescribed candidate decoder are implemented. It gives no uniform precision bound or efficiency guarantee. The supplied release certifies separation; it does not implement the full evaluator and decoder at arbitrary scale. Neither Theorem 11.1 nor Corollary 11.2 is encoded as a universal Bend law in this release.
+
+### 11.4 Why the quarter coefficient is not claimed optimal
 
 The argument uses relaxations: a small wheel, independent optional terms, symmetric tails, fixed head cutoffs, interval overestimation, and a fixed margin. Failure with a smaller exponent could reflect any of these choices. Conversely, success at one coefficient says nothing by itself about a lower bound for every possible decoder.
 
 The oversized-margin mutation concerns the same coefficient with a more demanding acceptance threshold. It is not a failed experiment at a smaller coefficient. No search over coefficients was performed in this release, and no mathematical obstruction at coefficients below 1/4 is established.
 
-### 11.3 Precision and complexity
+### 11.5 Precision and complexity
 
 The normalized intervals are modest in size, while the raw residual is of order q^(-s). A straightforward absolute representation can require roughly s·log₂q bits just to resolve that scale, before guard precision. With s approximately p/4, that scale grows proportionally to p log p. This is a magnitude estimate, not a full operation-count analysis of an optimized evaluator.
 
@@ -439,6 +488,8 @@ The official Bend documentation describes a distinction between its checked sema
 These are specific evaluated statements. They are not general division correctness, universal interval containment, a generic branch-and-bound theorem, or an encoded prime-successor theorem. Their value is to test critical failure modes and verify the narrow equalities that are actually written.
 
 ### 12.3 Evidence matrix
+
+The following matrix distinguishes the evidence supplied at each layer from the assumptions that remain outside that evidence.
 
 | Layer | Evidence available | Remaining trust or obligation |
 | --- | --- | --- |

@@ -9,9 +9,16 @@ accurate signed Dirichlet-beta residual separates the next prime from its
 same-sign rivals. It combines exact seed cases, an exhaustive finite bridge,
 and uniform analytic interval bounds.
 
-Read the [24-page paper](paper/Cloitre-Quarter-Exponent-Certificate.pdf),
+Read the [paper](paper/Cloitre-Quarter-Exponent-Certificate.pdf),
 [mathematical details](docs/certificate.md), and
 [authorship and acknowledgments](AUTHORS.md).
+
+The main result is **Theorem 11.1 (Quarter-exponent successor separation)** in
+[Section 11](paper/paper.md#112-theorem-111---quarter-exponent-successor-separation).
+It states the candidate ranges, sign, containment, and strict rival separation
+with explicit computational hypotheses and a proof. Corollary 11.2 explains
+decoding from a sufficiently accurate residual enclosure. These are
+computer-assisted mathematical statements, not universal Bend kernel proofs.
 
 ## Quick start
 

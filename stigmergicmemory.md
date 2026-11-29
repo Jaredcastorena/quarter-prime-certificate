@@ -50,3 +50,18 @@ The target was public and empty when inspected. Applied CC0 1.0 Universal as
 the public-domain dedication; attribution and third-party rights are retained.
 Local shell networking cannot resolve GitHub, so publication uses the connected
 GitHub API. Browser access is logged out; repository metadata edits need login.
+
+## 2026-11-28 - Main theorem presentation
+
+Publication completed at remote commit 01333f456ecda2373469d1964c282010ba53063f.
+User then requested an explicit theorem in the paper. Section 11 now defines
+the candidate sets and states computational hypotheses H1-H2, Theorem 11.1
+(quarter-exponent successor separation), its range-by-range proof, and
+Corollary 11.2 (decoding from a sufficiently accurate residual enclosure).
+The theorem retains the existing claim and computational trust boundary;
+it does not add a universal Bend proof, a residual evaluator, or a prime generator.
+The finite claim separates the actual residual from rivals, not every pair
+of optional candidate bands. Seed coverage explicitly addresses the checker's
+rejection of smaller same-sign rivals. Computational sources and recorded
+verification evidence were preserved; the regenerated PDF was checked for
+text completeness and rendered layout before publication.
