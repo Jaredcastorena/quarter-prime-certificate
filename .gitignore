@@ -1,0 +1,7 @@
+analytic.build.*/
+__pycache__/
+*.pyc
+.venv/
+paper/.cache/
+paper/previews/
+*.tmp

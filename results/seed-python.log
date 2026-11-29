@@ -1,0 +1,4 @@
+p=5 q=7 e=2 lo=35470 hi=38299 rivals=1 min_margin=6977
+p=7 q=11 e=2 lo=10679 hi=13363 rivals=0 min_margin=10679
+p=11 q=13 e=3 lo=31469 hi=33550 rivals=1 min_margin=9400
+overlap mutation: p=5 q=7 e=2 lo=35470 hi=38299 rivals=2 min_margin=0

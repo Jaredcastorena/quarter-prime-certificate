@@ -1,0 +1,3 @@
+Finite certificate accepted: 33603 predecessors, 346015 rivals, 28206 branch nodes.
+Bend output matches the direct Python integer calculation.
+Elapsed: 16.15 s

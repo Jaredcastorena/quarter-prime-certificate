@@ -1,0 +1,8 @@
+*.pdf binary
+*.zip binary
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.bend text eol=lf

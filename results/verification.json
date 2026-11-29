@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "time_utc": "2026-11-29T02:28:39.804634+00:00",
+  "time_denver": "2026-11-28T19:28:39.804634-07:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "bend": "bend 2.0.38",
+    "node": "v20.20.2",
+    "python": "Python 3.12.3"
+  },
+  "analytic": {
+    "analyticComparisons": 29440,
+    "maxBandCount": 380,
+    "worst": {
+      "r": 11,
+      "gap": 8
+    },
+    "closestUnits": "16372449184192077",
+    "leastBandEndpointUnits": "13785786751863710918",
+    "mutation": "FAIL overlap r=11 gap=8"
+  },
+  "checks": [
+    {
+      "label": "certificate",
+      "command": [
+        "bash",
+        "verify.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.347,
+      "stdout": "ALL PROOFS CHECK\np=5 q=7 e=2 lo=35470 hi=38299 rivals=1 min_margin=6977\np=7 q=11 e=2 lo=10679 hi=13363 rivals=0 min_margin=10679\np=11 q=13 e=3 lo=31469 hi=33550 rivals=1 min_margin=9400\noverlap mutation: p=5 q=7 e=2 lo=35470 hi=38299 rivals=2 min_margin=0\nPASS seed certificate: 3 seeds, overlap mutation rejected\nALL PROOFS CHECK\nFinite certificate accepted: 33603 predecessors, 346015 rivals, 28206 branch nodes.\nALL PROOFS CHECK\n{\"analyticComparisons\":29440,\"maxBandCount\":380,\"worst\":{\"r\":11,\"gap\":8},\"closestUnits\":\"16372449184192077\",\"leastBandEndpointUnits\":\"13785786751863710918\",\"mutation\":\"FAIL overlap r=11 gap=8\"}\n",
+      "stderr": "bend 2.0.40 is available: run bend update\nbend 2.0.40 is available: run bend update\nbend 2.0.40 is available: run bend update\nbend 2.0.40 is available: run bend update\nbend 2.0.40 is available: run bend update\nbend 2.0.40 is available: run bend update\n"
+    },
+    {
+      "label": "seed-python",
+      "command": [
+        "/usr/bin/python3",
+        "reference/seed_reference.py",
+        "--compare-bend"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.152,
+      "stdout": "p=5 q=7 e=2 lo=35470 hi=38299 rivals=1 min_margin=6977\np=7 q=11 e=2 lo=10679 hi=13363 rivals=0 min_margin=10679\np=11 q=13 e=3 lo=31469 hi=33550 rivals=1 min_margin=9400\noverlap mutation: p=5 q=7 e=2 lo=35470 hi=38299 rivals=2 min_margin=0\n",
+      "stderr": ""
+    },
+    {
+      "label": "finite-python",
+      "command": [
+        "/usr/bin/python3",
+        "reference/finite_reference.py",
+        "--compare-bend"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.176,
+      "stdout": "Finite certificate accepted: 33603 predecessors, 346015 rivals, 28206 branch nodes.\nBend output matches the direct Python integer calculation.\nElapsed: 16.15 s\n",
+      "stderr": ""
+    },
+    {
+      "label": "seed-javascript",
+      "command": [
+        "node",
+        "reference/verify-quarter-seeds.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04,
+      "stdout": "{\n  smallResults: [\n    {\n      p: 5,\n      q: 7,\n      low: 1.1230840589581408,\n      high: 1.1279801424621498,\n      margin: 0.26595753898423785\n    },\n    {\n      p: 7,\n      q: 11,\n      low: 0.3606654036508146,\n      high: 0.3727509017031553,\n      margin: 0.3606654036508146\n    },\n    {\n      p: 11,\n      q: 13,\n      low: 0.9920983469908987,\n      high: 0.9921093016069867,\n      margin: 0.3321410161931288\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "finite-javascript",
+      "command": [
+        "node",
+        "reference/verify-quarter-finite.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.224,
+      "stdout": "{\n  gaps: [ 8, 20, 36, 72, 112 ],\n  checked: 33603,\n  rivals: 346015,\n  branches: 28206,\n  least: 0.0008136525922677883,\n  closest: { p: 281609, q: 281621, j: 281629, depth: 3 },\n  failed: []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "analytic-details",
+      "command": [
+        "node",
+        "scripts/analytic_details.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.045,
+      "stdout": "{\"classes\":[{\"r\":1,\"count\":230,\"lower\":\"67883692938441013445\",\"upper\":\"106925366556141292332\"},{\"r\":7,\"count\":179,\"lower\":\"68975468060939100533\",\"upper\":\"143878977597182775361\"},{\"r\":11,\"count\":190,\"lower\":\"15688718508642875764\",\"upper\":\"119244655019666874828\"},{\"r\":13,\"count\":138,\"lower\":\"68275220233056925711\",\"upper\":\"138988080697983729315\"},{\"r\":17,\"count\":284,\"lower\":\"13785786751863710918\",\"upper\":\"105953455192865565333\"},{\"r\":19,\"count\":197,\"lower\":\"90185789856831771542\",\"upper\":\"142125052223969417643\"},{\"r\":23,\"count\":241,\"lower\":\"73329499714595416177\",\"upper\":\"114478341280926464575\"},{\"r\":29,\"count\":380,\"lower\":\"35138255963210506074\",\"upper\":\"119482164642016394479\"},{\"r\":31,\"count\":230,\"lower\":\"67883692938441013445\",\"upper\":\"106925366556141292332\"},{\"r\":37,\"count\":179,\"lower\":\"68975468060939100533\",\"upper\":\"143878977597182775361\"},{\"r\":41,\"count\":190,\"lower\":\"15688718508642875764\",\"upper\":\"119244655019666874828\"},{\"r\":43,\"count\":138,\"lower\":\"68275220233056925711\",\"upper\":\"138988080697983729315\"},{\"r\":47,\"count\":284,\"lower\":\"13785786751863710918\",\"upper\":\"105953455192865565333\"},{\"r\":49,\"count\":197,\"lower\":\"90185789856831771542\",\"upper\":\"142125052223969417643\"},{\"r\":53,\"count\":241,\"lower\":\"73329499714595416177\",\"upper\":\"114478341280926464575\"},{\"r\":59,\"count\":380,\"lower\":\"35138255963210506074\",\"upper\":\"119482164642016394479\"}],\"terms\":[{\"k\":0,\"lower\":\"100000000000000000000\",\"upper\":\"100000000000000000000\"},{\"k\":1,\"lower\":\"60652836652024230915\",\"upper\":\"60660697788933489117\"},{\"k\":2,\"lower\":\"36787665939371339166\",\"upper\":\"36797295265224771533\"},{\"k\":3,\"lower\":\"22312762930299253688\",\"upper\":\"22321608543696289836\"},{\"k\":4,\"lower\":\"13533323652667821541\",\"upper\":\"13540545836713081733\"},{\"k\":5,\"lower\":\"8208344688642372887\",\"upper\":\"8213872360024054016\"},{\"k\":6,\"lower\":\"4978593895837365381\",\"upper\":\"4982655051422915678\"},{\"k\":7,\"lower\":\"3019658423209886611\",\"upper\":\"3022559009557083657\"},{\"k\":8,\"lower\":\"1831508490878583072\",\"upper\":\"1833537719712161736\"},{\"k\":9,\"lower\":\"1110861853240541101\",\"upper\":\"1112259190980422074\"},{\"k\":10,\"lower\":\"673769225275634535\",\"upper\":\"674719484140952252\"},{\"k\":11,\"lower\":\"408660147618039771\",\"upper\":\"409299858154230875\"},{\"k\":12,\"lower\":\"247863971796690753\",\"upper\":\"248291030329394503\"},{\"k\":13,\"lower\":\"150336529933066252\",\"upper\":\"150619624735297217\"},{\"k\":14,\"lower\":\"91183369928624186\",\"upper\":\"91369907617747255\"},{\"k\":15,\"lower\":\"55305300416619411\",\"upper\":\"55427578330989986\"},{\"k\":16,\"lower\":\"33544233521603448\",\"upper\":\"33624026320303626\"},{\"k\":17,\"lower\":\"20345529164031694\",\"upper\":\"20397391117482206\"},{\"k\":18,\"lower\":\"12340140569850094\",\"upper\":\"12373729679752557\"},{\"k\":19,\"lower\":\"7484645302461350\",\"upper\":\"7506331127475604\"},{\"k\":20,\"lower\":\"4539649689285287\",\"upper\":\"4553610785404681\"},{\"k\":21,\"lower\":\"2753426310616331\",\"upper\":\"2762391248630709\"},{\"k\":22,\"lower\":\"1670031162511980\",\"upper\":\"1675774454917146\"},{\"k\":23,\"lower\":\"1012921273036292\",\"upper\":\"1016592815641970\"},{\"k\":24,\"lower\":\"614365485148307\",\"upper\":\"616708025914358\"},{\"k\":25,\"lower\":\"372630094153418\",\"upper\":\"374122009684787\"},{\"k\":26,\"lower\":\"226010722323157\",\"upper\":\"226959314299899\"},{\"k\":27,\"lower\":\"137081914226724\",\"upper\":\"137684121114173\"},{\"k\":28,\"lower\":\"83144069515403\",\"upper\":\"83525829349825\"},{\"k\":29,\"lower\":\"50429236669023\",\"upper\":\"50670924755308\"},{\"k\":30,\"lower\":\"30586762541725\",\"upper\":\"30739582025817\"},{\"k\":31,\"lower\":\"18551739121575\",\"upper\":\"18648254155522\"},{\"k\":32,\"lower\":\"11252156025518\",\"upper\":\"11313044486418\"},{\"k\":33,\"lower\":\"6824751813988\",\"upper\":\"6863124925262\"},{\"k\":34,\"lower\":\"4139405569644\",\"upper\":\"4163565557654\"},{\"k\":35,\"lower\":\"2510666898521\",\"upper\":\"2525864238720\"},{\"k\":36,\"lower\":\"1522790692836\",\"upper\":\"1532341963399\"},{\"k\":37,\"lower\":\"923615751478\",\"upper\":\"929613623214\"},{\"k\":38,\"lower\":\"560199153036\",\"upper\":\"563962669977\"},{\"k\":39,\"lower\":\"339776677217\",\"upper\":\"342136438442\"},{\"k\":40,\"lower\":\"206084193014\",\"upper\":\"207562740511\"},{\"k\":41,\"lower\":\"124995908954\",\"upper\":\"125921693549\"},{\"k\":42,\"lower\":\"75813564479\",\"upper\":\"76392867051\"},{\"k\":43,\"lower\":\"45983077424\",\"upper\":\"46345348999\"},{\"k\":44,\"lower\":\"27890040837\",\"upper\":\"28116457284\"},{\"k\":45,\"lower\":\"16916100911\",\"upper\":\"17057529574\"},{\"k\":46,\"lower\":\"10260095053\",\"upper\":\"10348389379\"},{\"k\":47,\"lower\":\"6223038693\",\"upper\":\"6278132597\"},{\"k\":48,\"lower\":\"3774449493\",\"upper\":\"3808809924\"},{\"k\":49,\"lower\":\"2289310685\",\"upper\":\"2310730038\"},{\"k\":50,\"lower\":\"1388531870\",\"upper\":\"1401877978\"},{\"k\":51,\"lower\":\"842183967\",\"upper\":\"850496069\"},{\"k\":52,\"lower\":\"510808466\",\"upper\":\"515983129\"},{\"k\":53,\"lower\":\"309819824\",\"upper\":\"313039965\"},{\"k\":54,\"lower\":\"187914512\",\"upper\":\"189917579\"},{\"k\":55,\"lower\":\"113975482\",\"upper\":\"115221000\"},{\"k\":56,\"lower\":\"69129362\",\"upper\":\"69903546\"},{\"k\":57,\"lower\":\"41928919\",\"upper\":\"42409960\"},{\"k\":58,\"lower\":\"25431079\",\"upper\":\"25729872\"},{\"k\":59,\"lower\":\"15424670\",\"upper\":\"15610200\"},{\"k\":60,\"lower\":\"9355500\",\"upper\":\"9470664\"}],\"globalHigh\":\"143878977597182775361\",\"farSeparationUnits\":\"13785742524067374525\",\"compared\":29440,\"closestUnits\":\"16372449184192077\",\"leastBandEndpointUnits\":\"13785786751863710918\",\"maxBandCount\":380,\"worst\":{\"r\":11,\"gap\":8}}\n",
+      "stderr": ""
+    }
+  ],
+  "note": "Elapsed times are reproduction observations, not a controlled benchmark. No C/GPU build or direct-beta pilot was run."
+}

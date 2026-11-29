@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software and the accompanying technical paper; also credit the mathematical sources listed in REFERENCES.md."
+title: "Cloitre Quarter-Exponent Certificate in Bend2"
+type: software
+license: CC0-1.0
+repository-code: "https://github.com/Jaredcastorena/quarter-prime-certificate"
+version: 0.1.0
+date-released: 2026-11-28
+authors:
+  - family-names: Castorena
+    given-names: Jared
+    affiliation: Thinking Sand Labs
+abstract: "A reproducible computer-assisted separation certificate for a signed Dirichlet-beta residual at s = ceil(p/4), with Bend implementations, exact-integer references, finite control laws, and an explicit account of the mathematical and implementation trust boundaries."
+keywords:
+  - prime numbers
+  - Dirichlet beta function
+  - interval arithmetic
+  - computer-assisted proof
+  - Bend

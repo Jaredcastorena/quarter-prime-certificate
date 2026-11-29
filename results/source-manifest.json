@@ -1,0 +1,23 @@
+{
+  "Makefile": "1464ff76d0ccf94dac7f14e17e809f6d4c6a280206ef7a63aedc82cf62459a22",
+  "experiments/direct-beta-0_258-at-400009.js": "880d0eaa3d5db209b9d70a4ddd8cd690c8ea39b2e252465801442708087a324c",
+  "reference/finite_reference.py": "9f7b5ec972c611c30333b7f1dd73a4630d7e4f0c14d772c0bd76f4108d0d7d92",
+  "reference/seed_reference.py": "d56cfda2eb75f316c7d7788cd7d88c84465e50f3bf09327b5288484256f8b31d",
+  "reference/verify-quarter-analytic.js": "c77a921ed9ffe0ea67c3690cc33434efc2f2c150422ab5c3d4a8d329be58ac00",
+  "reference/verify-quarter-finite.js": "6eb3e96898b33652991a321bf73daa9d7307d1ad7dcfba64cfe17ec4e37f94ad",
+  "reference/verify-quarter-seeds.js": "4cee0ed529d62cf7405217a790e26b7152c3ada19480e8a1453f501f8e64025f",
+  "scripts/analytic-run.mjs": "9a45cba7ec12440469f44807644c667ef93ef65de0703481e378756928737dff",
+  "scripts/analytic_details.mjs": "3c57e17773ea0010cfa27ca997e7be41ad022976c3183a6a8cd62a75d86f056d",
+  "scripts/analytic_run.sh": "170efe29ea40c2edbb0ce7371be3b1243a5cd82402668c5c243007491dcf22ed",
+  "scripts/build_paper.py": "1a212d5c513187ddd38998c9a92f45499cff07f15894c756807f51eae5179b13",
+  "scripts/reproduce.py": "005e9ba6e5ebbed708ab1cde93688576bb0d83b42145ff2a8287a3fdc4991d82",
+  "scripts/verify.sh": "00188ff010638ae561014401e1b34e7b7eba6d8eb0cf7a697009a4bf4b089eb4",
+  "src/analytic.bend": "bf85b3e549e8114a783a4245e11ca3133a8e62fdb3d81a65e4c7a6627f7d0a03",
+  "src/finite.bend": "6f435a3730792577c7a77ff5a1abc5d0c55915ed44627879e468f32369c26cd9",
+  "src/finite_arith.bend": "5df0002b46eaecdca5d43b29aeb494da749fb863e87a5ebabf1e5cb5360db0e6",
+  "src/seed.bend": "390d32ad5640fe063c06118f3ff4498dcd33cad5f0ba09f27c7727d11fba0ffb",
+  "tests/finite_controls.bend": "1c298fb71f1d9a472b179c53a9a3120080f3835d745c211cefb171b985a4e9ce",
+  "tests/finite_laws.bend": "3608ea45d10d27b41fd610d9d611ccfd20244c09829e39133dd311c88e4aab0a",
+  "tests/finite_proof.bend": "b15c6a59958184485942e35ff52dc2f8477f0d07153244bd889d183ba886f0df",
+  "verify.sh": "59c39db2f8b545d5a622024a326b826c5933b516916f0784a503ef9f2ed6fef2"
+}
